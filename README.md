@@ -19,6 +19,8 @@ Local Operations is being developed to help the Star Citizen community explore b
 
 This project welcomes discussion and development of future fleet collaboration ideas. The experimental protocol is not approved for live SDK telemetry sharing and must not be used for that purpose.
 
+**Why live sharing is disabled:** Sections 4–5 of the [CIG SDK developer terms](https://github.com/cig-oss/starcitizen-sdk/blob/main/LICENSE) limit telemetry to the player's device and connected local peripherals unless a specific transfer is expressly permitted; they also restrict pooling telemetry across players. We have not established permission for live remote SDK sharing, and CIG has not approved this integration. The public Alpha intentionally retains the experimental communications architecture for community discussion, manual coordination and synthetic test data rather than enabling live telemetry transfer. A user acknowledgement does not enable live SDK sharing. We welcome clarification and development proposals.
+
 <details>
 <summary>Actual experimental panel test screenshot (tablet viewport, synthetic test data)</summary>
 
