@@ -1,0 +1,60 @@
+name: Publish Local Operations 0.7.2 public Alpha
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/publish-public-072.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: publish-public-072
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 9fb28693a2535928bb83a4dec747e3a8053b6e3d
+      - name: Verify exact tested public node and relay
+        run: |
+          cd downloads
+          sha256sum -c Local-Operations-0.7.2-PUBLIC-ALPHA.zip.sha256
+          printf '%s  %s\n' 71ebbc4cbeefdc5eefdc5306670b43ceb32a045f6cecaec5df09929ded8bfe91 Local-Operations-0.7.2-PUBLIC-ALPHA.zip | sha256sum -c -
+          unzip -tq Local-Operations-0.7.2-PUBLIC-ALPHA.zip
+          sha256sum -c Local-Operations-Relay-0.7.2-PUBLIC-ALPHA.zip.sha256
+          printf '%s  %s\n' 406b0a6d98d0d2fa5b138b471252683c868c0275d8c8ac3d29a4e35884f4a5f7 Local-Operations-Relay-0.7.2-PUBLIC-ALPHA.zip | sha256sum -c -
+          unzip -tq Local-Operations-Relay-0.7.2-PUBLIC-ALPHA.zip
+          python - <<'PY'
+          from pathlib import PurePosixPath
+          from zipfile import ZipFile
+          for filename in ("Local-Operations-0.7.2-PUBLIC-ALPHA.zip", "Local-Operations-Relay-0.7.2-PUBLIC-ALPHA.zip"):
+              with ZipFile(filename) as z:
+                  names=z.namelist()
+                  assert len(set(names))==len(names)
+                  assert all(not PurePosixPath(n).is_absolute() and ".." not in PurePosixPath(n).parts and "\\" not in n for n in names)
+                  assert all("ghost-hosas/" not in n and "star-director/" not in n and not n.endswith((".pyc",".exe",".dll",".pem",".pfx","/bridge.env","/live-api.json","/telemetry.status","/members.json")) for n in names)
+                  assert any(n.endswith("/experimental-protocol.mjs") for n in names)
+                  assert any(n.endswith("/PUBLIC-RELEASE-NOTICE.txt") for n in names)
+                  if filename.startswith("Local-Operations-Relay"):
+                      assert any(n.endswith("/relay/relay.mjs") for n in names)
+                  else:
+                      assert any(n.endswith("/RSI-SDK-LICENCE.txt") for n in names)
+                      assert any(n.endswith("/experimental.html") for n in names)
+          PY
+      - name: Publish normal latest release with four verified assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          if gh release view v0.7.2 --json isDraft >/tmp/release.json 2>/dev/null; then
+            test "$(jq -r .isDraft /tmp/release.json)" = true || { echo 'Public 0.7.2 already published; no overwrite.'; exit 1; }
+          else
+            gh release create v0.7.2 --draft --target 9fb28693a2535928bb83a4dec747e3a8053b6e3d --title 'Local Operations 0.7.2 — Experimental Communications Alpha' --notes-file RELEASE-NOTES.md
+          fi
+          gh release upload v0.7.2 downloads/Local-Operations-0.7.2-PUBLIC-ALPHA.zip downloads/Local-Operations-0.7.2-PUBLIC-ALPHA.zip.sha256 downloads/Local-Operations-Relay-0.7.2-PUBLIC-ALPHA.zip downloads/Local-Operations-Relay-0.7.2-PUBLIC-ALPHA.zip.sha256 --clobber
+          gh release view v0.7.2 --json assets --jq '.assets[].name' | sort >/tmp/assets.txt
+          printf '%s\n' Local-Operations-0.7.2-PUBLIC-ALPHA.zip Local-Operations-0.7.2-PUBLIC-ALPHA.zip.sha256 Local-Operations-Relay-0.7.2-PUBLIC-ALPHA.zip Local-Operations-Relay-0.7.2-PUBLIC-ALPHA.zip.sha256 | sort | diff - /tmp/assets.txt
+          gh release edit v0.7.2 --draft=false --prerelease=false --latest
+          gh release view v0.7.2 --json url,isDraft,isPrerelease,assets
