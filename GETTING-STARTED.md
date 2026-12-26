@@ -1,0 +1,67 @@
+# Local Operations 0.7.1 — Public Alpha
+### A Star Citizen community project by Scrapyard Wars / BlackReach Special Ops
+
+**Free, non-commercial, experimental and independent.** Our purpose is to help everyone developing better Star Citizen companion tools for flat-screen (2D) and virtual reality (VR) play. We welcome discussion, testing, feedback, interoperability proposals and independent development. There are no fees, paid features, advertising, sponsorship or donation incentives in this project. It is not endorsed or supported by RSI or Cloud Imperium Games (CIG).
+
+This is an invitation to community testing, not a production-ready product. Public release downloads and public discussion are separate from our private development builds. Only specifically authorised release material is made available.
+
+## Two parts — use either or both
+
+| Component | Function | Where it runs |
+| --- | --- | --- |
+| Hosted website | Operations pages; role/deck layouts; fleet records, planning, reference tools, VR setup guidance and optional manual organisation coordination | Browser, including phones, tablets and computers |
+| Windows node | Live personal SDK telemetry, optional deliberate local commands, and optional paired read-only local displays | On the same Windows gaming PC as Star Citizen |
+
+The node **does not require the hosted website or an external relay**. The hosted site is not a live telemetry transport. No SDK frames, session passphrases, or game commands are sent to it.
+
+## 1. Hosted application
+
+Visit [Local Operations](https://local-operations.grok.me/) (existing hosting address; the planned migration is to localops.scrapyardwars.com. Deployment of the revised website guide and download links is not yet verified; use GitHub for this release). Use **Ops**, **Decks**, **Fleet**, **Plan**, **Command**, **VR**, and the other relevant tabs for layouts, planning, reference tools and headset setup. Without the Windows node, the site is still useful for planning. Site readings must not be treated as live SDK data; use the local deck for that.
+
+External organisation communications start OFF on each browser load. They are **experimental, not approved by CIG**, and intended for explicit, manually entered coordination only. Never enter or upload CIG telemetry, passphrases, account credentials, or raw game logs; do not forward the node's port to the internet. The current board implementation uses private invitations, separate member and commander credentials and revocation. It has no complete account identity, passkey or membership recovery system. Use only trusted test groups, never sensitive or production fleet records. Legacy six-character boards must be recreated. Do not remove the independent host's tester-access gate merely to open public downloads; production organisation hosting requires further review. The public download and discussion project does not include the private server source or deployment secrets.
+
+## 2. Install the Windows node
+
+1. Download the public Alpha Windows ZIP and its SHA-256 file from the [latest public release](https://github.com/BlackReach-Special-ops/Local-Operations-Public/releases/latest). Use this repository's verified package, not an older full-build download on the hosted website. Use the matching filename and scan the ZIP with an up-to-date security product before extracting.
+2. In PowerShell, verify the downloaded file using:
+   ```powershell
+   Get-FileHash .\Local-Operations-0.7.1-PUBLIC-ALPHA.zip -Algorithm SHA256
+   ```
+   Compare the digest with the published checksum. A matching checksum confirms file integrity, not malware safety.
+3. Install Node.js 22 LTS (64-bit) from [nodejs.org](https://nodejs.org/) if not already present. The public node package expects a locally installed supported Node.js runtime. Extract to a normal local folder, not inside the Star Citizen installation or an existing private-build folder.
+4. Stop any earlier node (Ctrl+C in its console). Run **Install Local Operations.cmd** and choose **3 – Start the local pilot deck**. Leave the console running. Pinned npm dependencies are included; missing dependencies can be installed by the supplied start script.
+5. On the gaming PC, open [local node setup](http://127.0.0.1:3920/connect).
+6. In Star Citizen, enable Game Telemetry under the relevant game Options (Comms / FOIP / VR / Head Tracking); keep Local Services Access on **Local Only**. If a local telemetry passphrase is not detected automatically, copy it from the game into the local setup page, never into the hosted website. The node holds this value in process memory.
+7. Open [the local pilot deck](http://127.0.0.1:3920/deck) on the gaming PC. The reader connects to the official local game endpoint at 127.0.0.1:2942. It should show live values only while the game provides them; if disconnected, stale readings are cleared. No relay required.
+8. Optional momentary controls start OFF. Enable Game Telemetry Actions in the game and explicitly enable local controls in the node setup only if you want them. Each action must be deliberately initiated. Hosted and LAN clients cannot issue these commands.
+
+### Phone, tablet, touchscreen or secondary display
+
+On your gaming PC, enable **LAN display** in the local setup. Use a trusted private home network only. The setup shows the PC's LAN address and pairing key. Open the displayed address on a phone/tablet connected to the same network and enter the key. This is read-only. It uses HTTP, not encrypted HTTPS; do not use public Wi-Fi, shared networks or internet port forwarding. Keep the firewall enabled, do not allow public-network access, and do not open port 3920 to the internet. Disable LAN access when finished. Restarting the node clears LAN/action permissions and rotates the display key. A touchscreen directly attached to the PC can use the local deck without LAN access.
+
+### VR and 2D
+
+Use the same local node and telemetry deck in 2D, or on a secondary monitor while playing in VR. The hosted VR page contains headset/runtime checks and experimental browser VR functionality; it does not establish that a native in-headset Star Citizen overlay works while the game owns the headset. Native OpenXR/Pimax/Quest compatibility and physical headset testing are outstanding. Do not launch an immersive browser VR session while the game is using the runtime. Stream Deck, previous private-build XR helpers, Ghost HOSAS profiles and Star Director are not part of this public node-only Alpha package; their public redistribution and/or hardware and compatibility verification require separate reviews. We welcome work towards those integrations.
+
+### Stop or remove
+
+Close the node console (Ctrl+C) to stop its listener. Closing the browser alone does not stop the node. To remove the public node, stop it and delete only the extracted public-node folder. It does not uninstall Star Citizen, your Node.js runtime, HOSAS, Wingman or third-party tools. Disable optional game telemetry/actions in the game if no longer wanted.
+
+### Troubleshooting
+
+- Node won't start: check that Node.js and npm work in a new terminal, that TCP 3920 is not occupied by an old node, and that the ZIP is fully extracted.
+- No readings: confirm the game is running, telemetry is enabled, the passphrase is correct, and Local Services Access is Local Only. Use the local deck, not the hosted Live page.
+- LAN display not reachable: confirm it is explicitly enabled, on the same trusted private network, paired, and not blocked by a legitimate private-network firewall rule. Never disable the firewall or expose the port to the internet.
+- No game actions: see game telemetry action settings and the local controls switch; test carefully, one deliberate action at a time.
+
+## Feedback and testing
+
+Please use public GitHub Issues for reproducible, non-sensitive bugs and suggestions; discussions are welcome. Include Windows version, game LIVE/PTU build, 2D/VR/headset/runtime, screen size, device, exact version and steps. Redact player names, organisation invitations, credentials, screenshots with personal details, raw logs and private IP addresses. Report security and privacy concerns privately, not in Issues; use the existing published [Scrapyard Wars privacy contact](https://scrapyardwars.com/privacy-policy/) for a confidential initial contact, and do not send secrets or raw player telemetry.
+
+The original 0.7.1 private candidate passed automated Windows/local HTTP, TypeScript, PostgreSQL authorisation/migration, package, Docker and Caddy checks. Seventeen inherited template test failures existed unchanged in the baseline. The public node is derived from that candidate with a reduced distribution scope. ZIP integrity, JavaScript syntax checks, and all six public node security/telemetry regression tests passed. Live-game, physical headset, tablet, Windows install and independent-host TLS/backup restore are still outstanding. No unsupported VR or hardware claim is made.
+
+## Data and licensing
+
+The local reader uses telemetry for the player's own displays. It does not send telemetry to the hosted site, pool data, collect RSI account passwords, or intercept game communications. LAN telemetry is opt-in, on the trusted network, and unencrypted. Hosted planning settings can be stored in the browser; organisation membership/session credentials and manually submitted coordination content may be stored by the hosted service (membership credentials are hashed server-side). Manual organisation data retention and deletion operations remain experimental; avoid sensitive data and request deletion through the private contact above. The hosted operator’s access logs and provider retention are distinct from the local node; this Alpha does not establish a production privacy service.
+
+Keep all supplied licence and notice files. The official SDK is governed by the [RSI developer terms](https://github.com/cig-oss/starcitizen-sdk/blob/main/LICENSE); SDK materials remain under those terms, not our own licence. Star Citizen trademarks and intellectual property belong to their respective owners. Original project material in the authorised public package is available for non-commercial community experimentation subject to the included licence; private repository material is not released. This is not a claim that the project uses an OSI-approved open-source licence. Do not automate gameplay or use undocumented game interfaces. Respect third-party rights and all applicable CIG rules.
