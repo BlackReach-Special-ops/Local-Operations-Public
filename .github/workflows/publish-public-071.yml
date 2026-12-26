@@ -1,0 +1,50 @@
+name: Publish Local Operations 0.7.1 Public Alpha
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/publish-public-071.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: public-alpha-071
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 1444fe539eb3169ff7469d71840206dc23c2a1a2
+      - name: Verify exact public-only package
+        run: |
+          cd downloads
+          sha256sum -c Local-Operations-0.7.1-PUBLIC-ALPHA.zip.sha256
+          printf '%s  %s\n' 78e804bbe5ece6becc2ea788bcb24a5548b8024935223150c552b95ec186561b Local-Operations-0.7.1-PUBLIC-ALPHA.zip | sha256sum -c -
+          unzip -tq Local-Operations-0.7.1-PUBLIC-ALPHA.zip
+          python - <<'PY'
+          from pathlib import PurePosixPath
+          from zipfile import ZipFile
+          with ZipFile("Local-Operations-0.7.1-PUBLIC-ALPHA.zip") as z:
+              names=z.namelist()
+              assert all(not PurePosixPath(n).is_absolute() and ".." not in PurePosixPath(n).parts and "\\" not in n for n in names)
+              assert all("ghost-hosas/" not in n and "star-director/" not in n and not n.endswith((".pyc",".exe",".dll","/bridge.env","/live-api.json","/telemetry.status")) for n in names)
+              assert any(n.endswith("/RSI-SDK-LICENCE.txt") for n in names)
+              assert any(n.endswith("/PUBLIC-RELEASE-NOTICE.txt") for n in names)
+          PY
+      - name: Publish normal latest public release with verified assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          if gh release view v0.7.1 --json isDraft >/tmp/release.json 2>/dev/null; then
+            test "$(jq -r .isDraft /tmp/release.json)" = true || { echo 'Public 0.7.1 is already published; refusing to overwrite.'; exit 1; }
+          else
+            gh release create v0.7.1 --draft --target 1444fe539eb3169ff7469d71840206dc23c2a1a2 --title 'Local Operations 0.7.1 — Public Alpha' --notes-file RELEASE-NOTES.md
+          fi
+          gh release upload v0.7.1 downloads/Local-Operations-0.7.1-PUBLIC-ALPHA.zip downloads/Local-Operations-0.7.1-PUBLIC-ALPHA.zip.sha256 --clobber
+          gh release view v0.7.1 --json assets --jq '.assets[].name' | sort >/tmp/assets.txt
+          printf '%s\n' Local-Operations-0.7.1-PUBLIC-ALPHA.zip Local-Operations-0.7.1-PUBLIC-ALPHA.zip.sha256 | sort | diff - /tmp/assets.txt
+          gh release edit v0.7.1 --draft=false --prerelease=false --latest
+          gh release view v0.7.1 --json url,isDraft,isPrerelease,assets
