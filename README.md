@@ -1,47 +1,68 @@
 # Local Operations
 ### A Star Citizen Community Project
 
-**Public Alpha 0.7.1 · Free · Non-commercial · Unofficial**
+**Public Alpha 0.7.2 · Free · Non-commercial · Unofficial**
 
-Local Operations is being developed to help the Star Citizen community explore better companion tools for both traditional 2D and virtual reality gameplay. We are not doing this for financial gain. The purpose of this public project is to share our progress, encourage testing and discussion, gather ideas, and help everyone working towards complementary solutions.
+Local Operations is being developed to help the Star Citizen community explore better companion tools for both traditional 2D and virtual reality gameplay. We are not doing this for financial gain. The purpose of this public project is to share progress, encourage testing and discussion, gather ideas, and help everyone working towards complementary solutions.
 
-[Download the latest public Alpha](https://github.com/BlackReach-Special-ops/Local-Operations-Public/releases/latest) · [Getting started guide](GETTING-STARTED.md) · [Release notes](RELEASE-NOTES.md) · [Report an issue or propose an idea](https://github.com/BlackReach-Special-ops/Local-Operations-Public/issues)
+[Latest public release](https://github.com/BlackReach-Special-ops/Local-Operations-Public/releases/latest) · [Getting started](GETTING-STARTED.md) · [Relay setup](RELAY-SETUP.md) · [Release notes](RELEASE-NOTES.md) · [Issues and development discussion](https://github.com/BlackReach-Special-ops/Local-Operations-Public/issues)
 
-## Two complementary components
+## What's new in 0.7.2
+
+**Experimental node communications are back**, with a separate deployable test relay and dedicated configuration page. It is **OFF by default and OFF is recommended**. Before enabling, acknowledge the development-only warning.
+
+- Private, authenticated group board using an optional self-hosted HTTPS relay.
+- Deliberately selected manual role, readiness and intent reports.
+- Fixed simulated telemetry exercises, prominently marked **SIMULATED · NOT GAME DATA**.
+- Separate revocable member tokens, 15-minute report expiry and a clear disable control.
+- Live CIG SDK data remains on the gaming PC and permitted local displays. There is no automatic SDK upload, credential sharing or remote game control.
+
+This project welcomes discussion and development of future fleet collaboration ideas. The experimental protocol is not approved for live SDK telemetry sharing and must not be used for that purpose.
+
+<details>
+<summary>Actual experimental panel test screenshot (tablet viewport, synthetic test data)</summary>
+
+![Experimental node connection, manual report and simulated group board](docs/images/experimental-072.png)
+
+</details>
+
+## Components
 
 | Component | What it does |
 |---|---|
-| Hosted [Local Operations](https://local-operations.grok.me/) | Planning, role and deck layouts, fleet management, references, headset setup guidance and optional manual organisation coordination |
-| Windows node | Official local CIG SDK telemetry, pilot deck, optional deliberate game actions on the gaming PC and paired read-only displays on a trusted LAN |
+| Windows node | Live personal CIG SDK pilot deck, optional local game actions, paired read-only LAN displays, and optional experimental relay panel |
+| Optional Linux/Proxmox relay | Private experimental group board for manual and synthetic reports, independent member tokens, HTTPS reverse proxy setup |
+| Existing [hosted Local Operations](https://local-operations.grok.me/) | Separate planning, role/deck layouts, fleet and reference tools, VR setup guidance; the current hosted deployment is not required for the public node |
 
-The Windows node works independently. No external relay or hosted account is required for personal telemetry. Phones, tablets and touchscreen laptops can access a paired local display. Live telemetry and game commands stay on the gaming PC or permitted local displays; they do not travel through the hosted website.
+Personal telemetry needs no website, relay or hosted account. The separate relay sees the explicitly chosen reports; HTTPS encrypts transport, not end-to-end data. It is a test device, not production organisation hosting.
 
-## Public Alpha scope
+## Downloads
 
-- Download the verified public package from **Releases**, not any older private/full-build download on the hosted site.
-- Experimental external organisation communications are optional, start disabled and are not approved by CIG. Use manual coordination only; do not share telemetry or credentials.
-- Native in-headset VR overlays, hardware-specific Stream Deck controls and physical device compatibility remain development/test goals rather than certified features.
-- The public node excludes the private optional HOSAS derivative and camera skill while redistribution and compatibility are reviewed.
-- The original development repository, its history and private builds remain private. This repository is for public distribution and collaboration around specifically released material.
+- [Windows public Alpha ZIP and SHA-256](https://github.com/BlackReach-Special-ops/Local-Operations-Public/releases/latest)
+- [Separate relay ZIP and SHA-256](https://github.com/BlackReach-Special-ops/Local-Operations-Public/releases/latest)
+
+Use the public GitHub release, not older downloads on the hosted website.
 
 ## Quick start
 
-1. Download the Windows ZIP and matching SHA-256 from [Releases](https://github.com/BlackReach-Special-ops/Local-Operations-Public/releases/latest), verify the hash, scan the file and extract it.
-2. Install Node.js 22 LTS or newer from [nodejs.org](https://nodejs.org/) if needed.
-3. Run `Install Local Operations.cmd` and choose **3**. Leave the console running.
-4. Enable the game's telemetry with Local Services Access set to **Local Only**. Configure the passphrase at [the local setup page](http://127.0.0.1:3920/connect) on the gaming PC only.
-5. Open [the local pilot deck](http://127.0.0.1:3920/deck). For phones/tablets, enable the paired read-only LAN display only on your trusted private network. Never expose port 3920 to the internet.
+1. Download the Windows ZIP and matching checksum, verify the hash, scan and extract into a new folder. Install Node.js 22 LTS or newer from [nodejs.org](https://nodejs.org/) if needed. Stop a previous node first.
+2. Run `Install Local Operations.cmd` and choose **3**. Keep the console open.
+3. Enable the game's telemetry with Local Services Access set to **Local Only**. Configure it at [local PC setup](http://127.0.0.1:3920/connect) on the gaming PC only.
+4. Open [the local pilot deck](http://127.0.0.1:3920/deck). Pair a read-only phone/tablet on your trusted home LAN if desired; never forward TCP 3920.
+5. To experiment with the relay, provision your own private test group using the [relay setup guide](RELAY-SETUP.md), then open [Experimental communications](http://127.0.0.1:3920/experimental). Accept the warning, enter the HTTPS origin and individual member token and explicitly enable. Use only the available manual choices or fixed mock scenarios. No automatic reports are sent.
 
-Read the full [Getting started guide](GETTING-STARTED.md) for hosted features, security, local/LAN setup, VR limits, troubleshooting and removal.
+The feature is off on every restart. Disable cancels in-flight requests and clears local state; previously delivered reports expire after 15 minutes, or can be withdrawn beforehand.
 
 ## Testing and participation
 
-The public ZIP and checksum have been verified; all six automated node security/telemetry regression checks passed. Live-game, physical device, Windows installation and headset testing remain outstanding. This is an Alpha intended for discussion and further development, not a production-ready service.
+Both archives passed SHA-256 and ZIP integrity checks. All 17 Linux package tests passed, including real TLS, two-member communication and the local node routes. Twelve Windows extracted-node regression tests and the Windows HTTP smoke check passed. The experimental setup page was tested at phone, tablet and desktop widths. Real Star Citizen gameplay, physical VR/headsets/devices, actual Proxmox deployment and production acceptance remain outstanding.
 
-Please raise reproducible bugs and suggestions in [Issues](https://github.com/BlackReach-Special-ops/Local-Operations-Public/issues). Include the game version (LIVE/PTU), platform, device, 2D/VR runtime and steps. Do not post game credentials, raw logs, private invitations or personal player data. For confidential concerns see [SECURITY.md](SECURITY.md).
+Native VR overlay, hardware-specific Stream Deck integrations and the optional private HOSAS and camera tools remain separate development/review targets. The full private repository and historical builds stay private. This is a public distribution and discussion repository, not a release of the private server source.
+
+Please raise reproducible bugs and suggestions in [Issues](https://github.com/BlackReach-Special-ops/Local-Operations-Public/issues). Include the game version (LIVE/PTU), platform, device, 2D/VR runtime and steps. Do not post credentials, raw logs, private invitations or player data. For confidential concerns see [SECURITY.md](SECURITY.md).
 
 ## Licensing
 
-This project is independent and is not endorsed by RSI or Cloud Imperium Games. Free, non-commercial use only. The CIG SDK licence and supplied third-party notices apply independently; authorised original material is covered by the [community licence](LICENSE). No paid features or advertising in this project. Public distribution of this specific package does not release the private development repository.
+Independent and not endorsed by RSI or Cloud Imperium Games. Free, non-commercial use only. CIG SDK material and supplied third-party notices apply independently; authorised original material is covered by our [community licence](LICENSE). No paid features or advertising in this project.
 
 Made by the [Scrapyard Wars](https://scrapyardwars.com/) / BlackReach Special Ops community.

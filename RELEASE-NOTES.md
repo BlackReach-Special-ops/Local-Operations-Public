@@ -1,28 +1,38 @@
-# Local Operations 0.7.1 — Public Alpha
+# Local Operations 0.7.2 — Experimental Communications Alpha
 
-**A Star Citizen Community Project — free, non-commercial, and independent.**
+**Public community test release · Free, non-commercial, unofficial.**
 
-We are sharing Local Operations to encourage discussion and further development of useful companion tools for everyone playing Star Citizen in both 2D and VR. We are not developing this platform for financial gain. We welcome community testing, ideas, interoperability and collaboration.
+Our goal is to help develop better companion tools for Star Citizen's 2D and VR players. This release restores the remote communications architecture as a visible, optional development and discussion feature, while preserving personal local telemetry independently of the network.
 
-## What's included
+## What's new
 
-- A standalone Windows node and live pilot telemetry deck using CIG's local SDK endpoint.
-- Local, deliberately initiated optional game actions, disabled by default.
-- Optional paired, read-only tablet/phone display over a trusted local network. No relay required.
-- A getting-started guide for the separate hosted planning/organisation website and local node.
-- Official CIG licence, project community licence, upstream notices and pinned npm dependencies.
+- A dedicated **Experimental communications** page in the Windows node, linked from PC setup. Default and recommended state: **OFF**. Explicit acknowledgement is necessary to enable.
+- Separate optional relay for a private group on a Linux server, VM or Proxmox container. The relay uses individual revocable member tokens, authenticated HTTPS transport via your own Caddy reverse proxy and latest reports that expire after 15 minutes.
+- Explicit manual role, readiness and intent reports and fixed, clearly labelled simulated telemetry scenarios. Other authenticated members can refresh their shared test board.
+- No automatic game-data upload, no forwarding of the local SDK passphrase, no remote game commands. Live SDK fields, arbitrary measurements, free text and unexpected payloads are rejected at both ends. An enable toggle is not permission to share actual SDK telemetry.
+- Turning off cancels ongoing requests and clears local state; the feature starts OFF on every restart.
 
-## What is separate
+## Downloads
 
-The original private 0.7.1 full build remains private. This public distribution deliberately excludes personal-use Ghost HOSAS profiles (redistribution permission not verified), Star Director and earlier private XR/Stream Deck builds. It is not a full public server source release. The hosted site is used for planning, reference materials and experimental manual organisation communications; no live SDK telemetry or game commands are sent there. External communications remain off by default, experimental and not approved by CIG. Native VR overlay and hardware support are under development and not certified.
+- **Local-Operations-0.7.2-PUBLIC-ALPHA.zip** — Windows node and setup instructions. Requires Node.js 22 LTS or newer.
+- **Local-Operations-Relay-0.7.2-PUBLIC-ALPHA.zip** — separately deployable Linux relay and Caddy/service examples. Optional.
+- Each archive has a matching SHA-256 checksum. Extract into new folders; stop previous nodes before upgrading.
 
-## Verification
+## Getting started
 
-The public ZIP was built from the exact verified private v0.7.1 release; it preserves the original node executable source files and SDK licence. ZIP integrity and six Node security/telemetry regression tests passed. Actual Star Citizen LIVE/PTU, VR, physical devices and Windows setup still need public test feedback. The public installer needs an existing Node.js 22 LTS or newer runtime; download it from nodejs.org. We do not claim code signing or a completed independent malware audit.
+Run the Windows menu and choose 3. Open http://127.0.0.1:3920/connect; use the local deck for live personal telemetry, or open the **Experimental communications** section. Use the setup guide included with the relay to create your own private test group. No relay is necessary for the local PC deck or paired read-only LAN displays.
 
-File: Local-Operations-0.7.1-PUBLIC-ALPHA.zip
-SHA-256: 78e804bbe5ece6becc2ea788bcb24a5548b8024935223150c552b95ec186561b
+## Verification and limitations
 
-Read the getting-started guide before installation. Do not expose the node to the internet. Report reproducible bugs and feature proposals in the public repository; never share raw logs, identifiers, credentials or private fleet data. For confidential security/privacy concerns, use the published Scrapyard Wars privacy contact.
+The original 0.7.1 public node was preserved as the base package. Automated checks cover its six original telemetry/security regressions, default-off and explicit acknowledgement, strict source/field validation, membership and expiry, authenticated two-client exchanges, actual TLS trust/redirect refusal and local HTTP route integration. All 17 Linux package tests and 12 Windows node regression tests passed; the extracted Windows-node smoke test passed, and a local browser smoke test passed at 390, 768 and 1280 pixel widths. Actual live gameplay, physical VR/Windows/mobile hardware, deployment on a real Proxmox server, certificate issuance and independent production security acceptance remain outstanding. The relay sees the selected reports; transport is HTTPS, not end-to-end encryption. It has no full account identity or production organisation database.
 
-The project is unofficial and not endorsed by RSI or CIG. The CIG SDK terms govern its materials separately; use is free and non-commercial.
+Only explicitly authorised public material is included. The private full build, Ghost HOSAS derivative and unreleased camera/VR/Stream Deck integrations remain private or pending review. The development repository is not being opened. The separate hosted Grok site is not used by this node relay, nor is a public hosted site migration part of this build.
+
+**Experimental feature: OFF is recommended.** Development and discussion only; not approved by CIG for live SDK telemetry sharing. Do not use it to share real player telemetry. Applicable CIG SDK terms continue to apply. Feedback, testing and contributions are welcome.
+
+## SHA-256 verification
+
+- `Local-Operations-0.7.2-PUBLIC-ALPHA.zip`: `71ebbc4cbeefdc5eefdc5306670b43ceb32a045f6cecaec5df09929ded8bfe91`
+- `Local-Operations-Relay-0.7.2-PUBLIC-ALPHA.zip`: `406b0a6d98d0d2fa5b138b471252683c868c0275d8c8ac3d29a4e35884f4a5f7`
+
+Read the [getting-started guide](https://github.com/BlackReach-Special-ops/Local-Operations-Public/blob/main/GETTING-STARTED.md) and [relay setup guide](https://github.com/BlackReach-Special-ops/Local-Operations-Public/blob/main/RELAY-SETUP.md).
