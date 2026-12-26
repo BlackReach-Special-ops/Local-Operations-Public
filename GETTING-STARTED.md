@@ -58,6 +58,8 @@ Close the node console (Ctrl+C) to stop its listener. Closing the browser alone 
 
 **OFF is recommended. Development and discussion only. Not approved by CIG for live SDK telemetry sharing. Do not use with real player telemetry.**
 
+**Why live sharing is disabled:** Sections 4–5 of the [CIG SDK developer terms](https://github.com/cig-oss/starcitizen-sdk/blob/main/LICENSE) limit telemetry to the player's device and connected local peripherals unless a specific transfer is expressly permitted; they also restrict pooling telemetry across players. We have not established permission for live remote SDK sharing, and CIG has not approved this integration. The public Alpha intentionally retains the experimental communications architecture for community discussion, manual coordination and synthetic test data rather than enabling live telemetry transfer. A user acknowledgement does not enable live SDK sharing. We welcome clarification and development proposals.
+
 This new node feature is separate from hosted organisation communications. It does not alter local pilot telemetry. It uses authenticated HTTPS to a separately deployed private test relay, not the hosted website. No relay is needed for the other node functions.
 
 1. Download the separate **Local-Operations-Relay-0.7.2-PUBLIC-ALPHA.zip** and checksum from [Releases](https://github.com/BlackReach-Special-ops/Local-Operations-Public/releases/latest). A group administrator can deploy it on Linux/Proxmox using its own included guide; a trusted HTTPS origin and per-member relay token are required. The relay backend binds to loopback only. Do not expose the gaming node or backend ports to the internet.
