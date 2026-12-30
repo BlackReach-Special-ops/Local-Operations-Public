@@ -1,0 +1,28 @@
+name: Refine Local Operations 0.8.0 release description
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/amend-public-080-description.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  amend:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+      - name: Update description only, preserve files and normal release status
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          gh release view v0.8.0 --json isDraft,isPrerelease,assets >/tmp/before.json
+          jq -e '(.isDraft == false) and (.isPrerelease == false) and (.assets|length == 6)' /tmp/before.json
+          gh release edit v0.8.0 --notes-file releases/0.8.0.md
+          gh release view v0.8.0 --json isDraft,isPrerelease,assets >/tmp/after.json
+          jq -S '{isDraft,isPrerelease,assets: [.assets[] | {id,name,size}] | sort_by(.name)}' /tmp/before.json >/tmp/before-assets.json
+          jq -S '{isDraft,isPrerelease,assets: [.assets[] | {id,name,size}] | sort_by(.name)}' /tmp/after.json >/tmp/after-assets.json
+          diff -u /tmp/before-assets.json /tmp/after-assets.json

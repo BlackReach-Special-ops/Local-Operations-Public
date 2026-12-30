@@ -15,7 +15,7 @@ The objective is to share ideas and practical improvements with the Star Citizen
 - Opt-in local JSON alert feed for the existing separate BlackReach Wingman VR Alert Overlay. The renderer currently does not support Vulkan. No native headset result claimed.
 - Opt-in bounded personal journal; manual waypoints and spherical bearing/distance calculator; optional UEX commodity averages reference. No telemetry upload to UEX.
 - Existing manual/fixed-synthetic relay protocol and separately deployable **0.7.2 relay** preserved; no update required for existing relay users.
-- Authorised public node, plugin and relay source/test snapshot provided for community study and contribution. Private full hosted application and historical private builds remain private.
+- Authorised public node, plugin and relay source/test snapshot provided for community study and contribution.
 
 ### Downloads
 
@@ -35,9 +35,9 @@ Verify hashes and scan independently; extract into new directories, not older in
 
 ### Experimental communications and data
 
-Default OFF and OFF recommended. Only deliberate fixed manual and synthetic reports can be sent to a separate authorised HTTPS relay; no automatic SDK transfer, live player telemetry pooling, credential sharing or remote game actions. Experimental architecture is for discussion and development; not CIG-approved for live telemetry sharing. The [CIG developer terms](https://github.com/cig-oss/starcitizen-sdk/blob/main/LICENSE) apply independently. No hosted deployment or change to private application has been made.
+Default OFF and OFF recommended. Only deliberate fixed manual and synthetic reports can be sent to a separate authorised HTTPS relay; no automatic SDK transfer, live player telemetry pooling, credential sharing or remote game actions. Experimental architecture is for discussion and development; not CIG-approved for live telemetry sharing. The [CIG developer terms](https://github.com/cig-oss/starcitizen-sdk/blob/main/LICENSE) apply independently.
 
-We welcome independent ideas, contributions and tests. We are not seeking commercial gain. Please respect the [community licence](https://github.com/BlackReach-Special-ops/Local-Operations-Public/blob/main/LICENSE), official SDK terms and other authors' rights. CommandGlass was used only as a functional reference; no code, branding or artwork from it has been reused.
+We welcome independent ideas, contributions and tests. We are not seeking commercial gain. Please respect the [community licence](https://github.com/BlackReach-Special-ops/Local-Operations-Public/blob/main/LICENSE), official SDK terms and other authors' rights.
 
 [Contribute](https://github.com/BlackReach-Special-ops/Local-Operations-Public/blob/main/CONTRIBUTING.md) · [Report bugs](https://github.com/BlackReach-Special-ops/Local-Operations-Public/issues)
 

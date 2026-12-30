@@ -23,7 +23,7 @@ Local Operations is a community development project for Star Citizen players in 
 - [Authorised public development source and tests](https://github.com/BlackReach-Special-ops/Local-Operations-Public/releases/download/v0.8.0/Local-Operations-0.8.0-PUBLIC-ALPHA-SOURCE.zip) · [SHA-256](https://github.com/BlackReach-Special-ops/Local-Operations-Public/releases/download/v0.8.0/Local-Operations-0.8.0-PUBLIC-ALPHA-SOURCE.zip.sha256)
 - [Optional compatible 0.7.2 relay](https://github.com/BlackReach-Special-ops/Local-Operations-Public/releases/download/v0.8.0/Local-Operations-Relay-0.7.2-PUBLIC-ALPHA.zip) · [SHA-256](https://github.com/BlackReach-Special-ops/Local-Operations-Public/releases/download/v0.8.0/Local-Operations-Relay-0.7.2-PUBLIC-ALPHA.zip.sha256)
 
-The Windows node and optional relay can be used independently. The existing [hosted planning application](https://local-operations.grok.me/) is separate and has not been upgraded by this release. Use the GitHub download, not older hosted packages.
+The Windows node and optional relay can be used independently. Personal telemetry does not require a hosted account or external relay.
 
 ## Quick start
 
@@ -47,6 +47,6 @@ This is not a finished or security-certified product. Windows installation/firew
 
 ## Contribute
 
-Share ideas, reproducible bugs and implementations through [Issues](https://github.com/BlackReach-Special-ops/Local-Operations-Public/issues) or pull requests. The release contains the authorised node, original Stream Deck source and compatible relay tests so others can experiment. See [contribution guidance](CONTRIBUTING.md). We do not publish the private full hosted application, historical development builds or deployment credentials. Please never post secrets, account information, player identifiers or raw game logs.
+Share ideas, reproducible bugs and implementations through [Issues](https://github.com/BlackReach-Special-ops/Local-Operations-Public/issues) or pull requests. The release contains the authorised node, original Stream Deck source and compatible relay tests so others can experiment. See [contribution guidance](CONTRIBUTING.md). Please never post secrets, account information, player identifiers or raw game logs.
 
 Independent and not endorsed or supported by RSI/CIG. Free and non-commercial. Original explicitly released project material is covered by the [Community Licence](LICENSE); official SDK materials and third-party components have their own notices and terms. The project is source-available, not an OSI-approved open-source licence. Made by [Scrapyard Wars](https://scrapyardwars.com/) / BlackReach Special Ops.
