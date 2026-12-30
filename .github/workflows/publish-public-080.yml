@@ -1,0 +1,68 @@
+name: Publish Local Operations 0.8.0 public development Alpha
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/publish-public-080.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: publish-public-080
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+      - name: Verify exact public development packages
+        run: |
+          cd downloads
+          sha256sum -c Local-Operations-0.8.0-PUBLIC-ALPHA.zip.sha256
+          printf '%s  %s\n' e8b4aec93bc55a19bdcae1c0ee9bb5ce4622d4ca58e91ee6db50781d7cec6082 Local-Operations-0.8.0-PUBLIC-ALPHA.zip | sha256sum -c -
+          sha256sum -c Local-Operations-0.8.0-PUBLIC-ALPHA-SOURCE.zip.sha256
+          printf '%s  %s\n' 2d1532f4cf16b46e146f336ba9edf86aa1abd4ec2a77626b2226c225a0a7fb05 Local-Operations-0.8.0-PUBLIC-ALPHA-SOURCE.zip | sha256sum -c -
+          sha256sum -c Local-Operations-Relay-0.7.2-PUBLIC-ALPHA.zip.sha256
+          printf '%s  %s\n' 406b0a6d98d0d2fa5b138b471252683c868c0275d8c8ac3d29a4e35884f4a5f7 Local-Operations-Relay-0.7.2-PUBLIC-ALPHA.zip | sha256sum -c -
+          python - <<'PY'
+          from pathlib import PurePosixPath
+          from zipfile import ZipFile
+          packs = ("Local-Operations-0.8.0-PUBLIC-ALPHA.zip", "Local-Operations-0.8.0-PUBLIC-ALPHA-SOURCE.zip", "Local-Operations-Relay-0.7.2-PUBLIC-ALPHA.zip")
+          for file in packs:
+              with ZipFile(file) as z:
+                  names=z.namelist()
+                  assert z.testzip() is None
+                  assert len(set(names))==len(names)
+                  assert all(not PurePosixPath(n).is_absolute() and ".." not in PurePosixPath(n).parts and "\\" not in n for n in names)
+                  assert all("ghost-hosas/" not in n and "star-director/" not in n and not n.endswith((".pyc",".exe",".dll",".pem",".pfx","/bridge.env","/live-api.json","/telemetry.status","/members.json","/streamdeck-session.json","/session-journal.json")) for n in names)
+                  assert any(n.endswith("PUBLIC-RELEASE-NOTICE.txt") for n in names)
+                  assert any(n.endswith("experimental-protocol.mjs") for n in names)
+                  if "-SOURCE" in file:
+                      assert "SOURCE-HANDOFF.txt" in names and "node/RSI-SDK-LICENCE.txt" in names
+                  elif file.startswith("Local-Operations-Relay"):
+                      assert any(n.endswith("/relay/relay.mjs") for n in names)
+                  else:
+                      assert any(n.endswith("/RSI-SDK-LICENCE.txt") for n in names)
+                      assert any(n.endswith("/StreamDeck/com.openoperations.streamdeck.streamDeckPlugin") for n in names)
+                      assert any(n.endswith("/TEST-REPORT.txt") for n in names)
+          PY
+      - name: Publish regular latest release with six verified assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          if gh release view v0.8.0 --json isDraft >/tmp/release.json 2>/dev/null; then
+            test "$(jq -r .isDraft /tmp/release.json)" = true || { echo 'Public 0.8.0 already published; no overwrite.'; exit 1; }
+          else
+            gh release create v0.8.0 --draft --target "$GITHUB_SHA" --title 'Local Operations 0.8.0 — Adaptive Cockpit & Local Device Development Alpha' --notes-file releases/0.8.0.md
+          fi
+          assets=(Local-Operations-0.8.0-PUBLIC-ALPHA.zip Local-Operations-0.8.0-PUBLIC-ALPHA.zip.sha256 Local-Operations-0.8.0-PUBLIC-ALPHA-SOURCE.zip Local-Operations-0.8.0-PUBLIC-ALPHA-SOURCE.zip.sha256 Local-Operations-Relay-0.7.2-PUBLIC-ALPHA.zip Local-Operations-Relay-0.7.2-PUBLIC-ALPHA.zip.sha256)
+          paths=()
+          for asset in "${assets[@]}"; do paths+=("downloads/$asset"); done
+          gh release upload v0.8.0 "${paths[@]}" --clobber
+          gh release view v0.8.0 --json assets --jq '.assets[].name' | sort >/tmp/assets.txt
+          printf '%s\n' "${assets[@]}" | sort | diff - /tmp/assets.txt
+          gh release edit v0.8.0 --draft=false --prerelease=false --latest
+          gh release view v0.8.0 --json url,isDraft,isPrerelease,assets

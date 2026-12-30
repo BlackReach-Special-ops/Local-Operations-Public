@@ -1,4 +1,6 @@
-# Local Operations 0.7.2 — experimental relay (separate deployable Alpha)
+# Local Operations 0.7.2 — experimental relay (compatible with 0.8.0 public Alpha)
+
+The relay package is unchanged in 0.8.0. Reuse existing test deployments and tokens; no node-side relay upgrade is necessary.
 
 This is a free, non-commercial development and discussion tool for a private test group. It relays **only explicitly selected manual coordination reports and fixed synthetic exercise presets**. It cannot accept live SDK telemetry, raw game frames, credentials, arbitrary text, remote commands or arbitrary telemetry values. It is not approved by CIG for live player telemetry sharing. Do not use with real telemetry. Reports are held in memory for up to 15 minutes; no database, analytics or storage of reports. The relay operator can see reports; TLS protects transport, not end-to-end encryption. One isolated private group per instance, up to 64 separate member tokens. The Windows node works without this relay.
 
